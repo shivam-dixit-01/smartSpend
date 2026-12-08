@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Transactions – SmartSpend</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </span>
+        <span class="brand-name">SmartSpend</span>
+      </div>
+      <button
+        type="button"
+        id="sidebarToggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SmartSpend</span>
+            <span class="brand-tagline">AI Finance Manager</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="transactions.html" class="nav-link active" aria-current="page">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3 4 7l4 4" />
+                <path d="M4 7h16" />
+                <path d="m16 21 4-4-4-4" />
+                <path d="M20 17H4" />
+              </svg>
+              <span>Transactions</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="income.html" class="nav-link">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+              <span>Income</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="expenses.html" class="nav-link">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+                <polyline points="16 17 22 17 22 11" />
+              </svg>
+              <span>Expenses</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-placeholder="Reports">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="M18 17V9" />
+                <path d="M13 17V5" />
+                <path d="M8 17v-3" />
+              </svg>
+              <span>Reports</span>
+              <span class="nav-badge">Soon</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-placeholder="AI Insights">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                <path d="M5 3v4" />
+                <path d="M19 17v4" />
+                <path d="M3 5h4" />
+                <path d="M17 19h4" />
+              </svg>
+              <span>AI Insights</span>
+              <span class="nav-badge">Soon</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-placeholder="Settings">
+              <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>Settings</span>
+              <span class="nav-badge">Soon</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="nav-link" title="Visual-only logout preview">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout (Demo)</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Transactions Content -->
+    <main class="main-content">
+      <div id="pageNotice" class="notice-banner" role="status" aria-live="polite"></div>
+
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">All Transactions</h1>
+          <p class="page-subtitle">Search and filter sample transactions in your browser (demo data only).</p>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" class="btn btn-secondary">← Back to Dashboard</a>
+          <a href="income.html" class="btn btn-primary">+ Add Income</a>
+        </div>
+      </header>
+
+      <section class="card" aria-label="Transactions Filter and List">
+        <div class="filters-bar">
+          <div class="form-group">
+            <label for="searchTransactions" class="form-label">Search</label>
+            <input
+              type="search"
+              id="searchTransactions"
+              class="form-control"
+              placeholder="Search by name, category, or date..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filterCategory" class="form-label">Category</label>
+            <select id="filterCategory" class="form-control">
+              <option value="All">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Salary">Salary</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Travel">Travel</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Bonus">Bonus</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterType" class="form-label">Type</label>
+            <select id="filterType" class="form-control">
+              <option value="All">All Types</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="transactionCount" class="page-subtitle" style="margin-bottom: 1rem;"></p>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTableBody">
+              <tr data-name="Grocery" data-category="Food" data-date="06 Dec 2026" data-type="Expense">
+                <td>Grocery</td>
+                <td>Food</td>
+                <td>06 Dec 2026</td>
+                <td class="amount-expense">₹1,200</td>
+                <td><span class="badge badge-expense">Expense</span></td>
+              </tr>
+              <tr data-name="Freelance Work" data-category="Salary" data-date="05 Dec 2026" data-type="Income">
+                <td>Freelance Work</td>
+                <td>Salary</td>
+                <td>05 Dec 2026</td>
+                <td class="amount-income">₹8,000</td>
+                <td><span class="badge badge-income">Income</span></td>
+              </tr>
+              <tr data-name="Electricity Bill" data-category="Bills" data-date="03 Dec 2026" data-type="Expense">
+                <td>Electricity Bill</td>
+                <td>Bills</td>
+                <td>03 Dec 2026</td>
+                <td class="amount-expense">₹900</td>
+                <td><span class="badge badge-expense">Expense</span></td>
+              </tr>
+              <tr data-name="Online Shopping" data-category="Shopping" data-date="01 Dec 2026" data-type="Expense">
+                <td>Online Shopping</td>
+                <td>Shopping</td>
+                <td>01 Dec 2026</td>
+                <td class="amount-expense">₹1,500</td>
+                <td><span class="badge badge-expense">Expense</span></td>
+              </tr>
+              <tr data-name="Monthly Stipend" data-category="Salary" data-date="28 Nov 2026" data-type="Income">
+                <td>Monthly Stipend</td>
+                <td>Salary</td>
+                <td>28 Nov 2026</td>
+                <td class="amount-income">₹14,000</td>
+                <td><span class="badge badge-income">Income</span></td>
+              </tr>
+              <tr data-name="Metro &amp; Bus Pass" data-category="Travel" data-date="25 Nov 2026" data-type="Expense">
+                <td>Metro &amp; Bus Pass</td>
+                <td>Travel</td>
+                <td>25 Nov 2026</td>
+                <td class="amount-expense">₹1,000</td>
+                <td><span class="badge badge-expense">Expense</span></td>
+              </tr>
+              <tr data-name="Movie &amp; Streaming" data-category="Entertainment" data-date="21 Nov 2026" data-type="Expense">
+                <td>Movie &amp; Streaming</td>
+                <td>Entertainment</td>
+                <td>21 Nov 2026</td>
+                <td class="amount-expense">₹800</td>
+                <td><span class="badge badge-expense">Expense</span></td>
+              </tr>
+              <tr data-name="Project Referral Bonus" data-category="Bonus" data-date="18 Nov 2026" data-type="Income">
+                <td>Project Referral Bonus</td>
+                <td>Bonus</td>
+                <td>18 Nov 2026</td>
+                <td class="amount-income">₹2,000</td>
+                <td><span class="badge badge-income">Income</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="emptyTransactionsState" class="empty-state" style="display: none;">
+          No sample transactions match your current search or filter.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

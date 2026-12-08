@@ -1,0 +1,15 @@
+# Private local database configuration (never commit real passwords)
+db.properties
+src/main/resources/db.properties
+
+# Maven build output
+target/
+
+# IDE & OS files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
